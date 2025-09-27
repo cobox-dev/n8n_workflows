@@ -1,0 +1,73 @@
+{
+  "name": "last_status_changed",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "last_status_changed",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "db707c73-023c-48b1-b4c2-1b72d4a3e264",
+      "name": "Webhook",
+      "webhookId": "502db0ef-85b4-4cfc-b385-94fdf8edac31"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://app.nocodb.com/api/v3/data/pq849dcsd0mlz40/mn1cti25jda7a2s/records\n",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"id\": \"{{ $json.body.Id }}\",\n  \"fields\": {\n    \"last_status_date_changed\": \"{{ $json.body.last_status_date_changed }}\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "bb77e3ef-a71a-456a-86e2-049c054b5540",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "um8wiVsrLcgnJH24",
+          "name": "nocodb"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ac1784e1-5e10-4a41-8dc3-7df0590c6574",
+  "meta": {
+    "instanceId": "086bb74f7f4811c3b5923c5109df51ebb98beec3517fc22691724f732a1bdb3e"
+  },
+  "id": "hzn85YqQkiazhKz3",
+  "tags": []
+}
